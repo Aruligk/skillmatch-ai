@@ -1,0 +1,33 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Private database
+instance/
+*.db
+*.sqlite3
+
+# Uploaded resumes
+uploads/
+
+# Security
+.env
+.env.*
+*.pem
+
+# AI model cache
+.cache/
+huggingface/
+
+# Editor settings
+.vscode/
+
+# Temporary files
+*.log
+.DS_Store

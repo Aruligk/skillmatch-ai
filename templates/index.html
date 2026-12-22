@@ -1,0 +1,567 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SkillMatch AI | Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <h2>SkillMatch<span> AI</span></h2>
+
+    <p class="muted">RECRUITMENT INTELLIGENCE</p>
+
+   <nav>
+    <a href="/" class="active">Dashboard</a>
+    <a href="#matcher">Resume Matcher</a>
+    <a href="/history">Analysis History</a>
+    <a href="#performance">Model Performance</a>
+    <a href="#about">About System</a>
+   </nav>
+
+    <!-- USER PROFILE -->
+
+    <div class="user-profile">
+
+        <div class="avatar">
+            {{ current_user.full_name[0] | upper }}
+        </div>
+
+        <h3>{{ current_user.full_name }}</h3>
+
+        <p>{{ current_user.account_type }}</p>
+
+        <form action="{{ url_for('logout') }}"
+              method="POST">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <button type="submit" class="logout-btn">
+                Logout
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="sidebar-footer">
+        AI-Powered Recruitment Assistant
+    </div>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main>
+
+    <!-- WELCOME HEADER -->
+
+    <header>
+
+        <span class="tag">
+            AI RECRUITMENT PLATFORM
+        </span>
+
+        <h1>
+            Intelligent Job Description and<br>
+            Resume Skill Matcher
+        </h1>
+
+        <p>
+            Welcome, {{ current_user.full_name }}!
+            Discover skill compatibility using
+            intelligent resume analysis.
+        </p>
+
+    </header>
+
+
+    <!-- FLASH MESSAGES -->
+
+    {% for message in get_flashed_messages() %}
+
+        <div class="message">
+            {{ message }}
+        </div>
+
+    {% endfor %}
+
+
+    <!-- STATISTICS -->
+
+    <section class="stats">
+
+        <div class="card">
+
+            <p>Matching Algorithms</p>
+
+            <h2>3</h2>
+
+            <small>Advanced NLP techniques</small>
+
+        </div>
+
+        <div class="card">
+
+            <p>Supported Formats</p>
+
+            <h2>3</h2>
+
+            <small>PDF, DOCX and TXT</small>
+
+        </div>
+
+        <div class="card">
+
+            <p>Evaluation Samples</p>
+
+            <h2>20</h2>
+
+            <small>Synthetic test pairs</small>
+
+        </div>
+
+        <div class="card">
+
+            <p>Account Type</p>
+
+            <h2 style="font-size: 24px;">
+                {{ current_user.account_type }}
+            </h2>
+
+            <small>Personal workspace</small>
+
+        </div>
+
+    </section>
+
+
+    <!-- RESUME MATCHER -->
+
+    <section class="card" id="matcher">
+
+        <h2>Analyze Resume</h2>
+
+        <p>
+            Upload a resume and enter job requirements
+            to generate an intelligent compatibility report.
+        </p>
+
+        <form action="{{ url_for('analyze') }}"
+              method="POST"
+              enctype="multipart/form-data"
+              id="analysisForm">
+
+            <!-- CSRF SECURITY -->
+
+           
+<form action="{{ url_for('analyze') }}"
+      method="POST"
+      enctype="multipart/form-data"
+      id="analysisForm">
+
+    <!-- CSRF SECURITY -->
+
+    <input type="hidden"
+           name="csrf_token"
+           value="{{ csrf_token() }}">
+
+    <!-- NEW JOB POSITION FIELD -->
+
+    <label for="job_title">Job Position</label>
+
+    <input type="text"
+           id="job_title"
+           name="job_title"
+           class="form-input"
+           placeholder="Example: AI Engineer"
+           maxlength="200"
+           required>
+
+    <div class="form-grid">
+
+
+                <!-- RESUME UPLOAD -->
+
+                <div>
+
+                    <label for="resume">
+                        Candidate Resume
+                    </label>
+
+                    <div class="upload">
+
+                        <div style="font-size: 42px;">
+                            📄
+                        </div>
+
+                        <h3>Upload your resume</h3>
+
+                        <p>
+                            PDF, DOCX or TXT · Max 5 MB
+                        </p>
+
+                        <input type="file"
+                               id="resume"
+                               name="resume"
+                               accept=".pdf,.docx,.txt"
+                               required>
+
+                        <p id="fileName"></p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- JOB DESCRIPTION -->
+
+                <div>
+
+                    <label for="job_description">
+                        Job Description
+                    </label>
+
+                    <textarea
+                        id="job_description"
+                        name="job_description"
+                        placeholder="Enter the job title, required skills, responsibilities and qualifications..."
+                        required></textarea>
+
+                    <p id="wordCount">
+                        0 words
+                    </p>
+
+                </div>
+
+            </div>
+
+            <button type="submit" id="analyzeBtn">
+                Analyze Compatibility
+            </button>
+
+            <p id="loadingMessage"
+               style="display: none; color: #a5b4fc;">
+
+                Analyzing resume using AI.
+                Please wait...
+
+            </p>
+
+        </form>
+
+    </section>
+
+
+    <!-- MODEL PERFORMANCE -->
+
+    <section id="performance">
+
+        <h2>Model Performance</h2>
+
+        <p>
+            Evaluation results of our intelligent
+            resume matching algorithms.
+        </p>
+
+        <div class="stats">
+
+            {% for name, metric in metrics.items() %}
+
+            <div class="card">
+
+                <p>{{ name }}</p>
+
+                <h2>{{ metric.accuracy }}%</h2>
+
+                <small>Test Accuracy</small>
+
+                <div class="progress">
+
+                    <div style="width: {{ metric.accuracy }}%">
+                    </div>
+
+                </div>
+
+                <p>
+                    Precision: {{ metric.precision }}%
+                </p>
+
+                <p>
+                    Recall: {{ metric.recall }}%
+                </p>
+
+                <p>
+                    F1-score: {{ metric.f1_score }}%
+                </p>
+
+            </div>
+
+            {% else %}
+
+            <div class="card">
+
+                <p>
+                    Model evaluation results are unavailable.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <p class="muted">
+
+            Results are based on 20 synthetic evaluation
+            samples and do not represent validated
+            real-world recruitment accuracy.
+
+        </p>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+
+    <section class="card">
+
+        <h2>How SkillMatch AI Works</h2>
+
+        <div class="stats">
+
+            <div class="card">
+
+                <h2>01</h2>
+
+                <h3>Upload Resume</h3>
+
+                <p>
+                    Upload a PDF, DOCX or TXT resume
+                    for automatic text extraction.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h2>02</h2>
+
+                <h3>Enter Requirements</h3>
+
+                <p>
+                    Provide the job description
+                    and required technical skills.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h2>03</h2>
+
+                <h3>AI Analysis</h3>
+
+                <p>
+                    Three NLP algorithms analyze
+                    resume-job compatibility.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h2>04</h2>
+
+                <h3>Get Results</h3>
+
+                <p>
+                    View compatibility scores,
+                    matched skills and skill gaps.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SYSTEM -->
+
+    <section class="card" id="about">
+
+        <h2>About SkillMatch AI</h2>
+
+        <p>
+
+            SkillMatch AI is an intelligent job description
+            and resume skill matching system designed to
+            help candidates and recruiters understand
+            resume-job compatibility.
+
+        </p>
+
+        <div class="stats">
+
+            <div class="card">
+
+                <h3>TF-IDF</h3>
+
+                <p>
+                    Measures keyword similarity using
+                    term frequency and cosine similarity.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>BM25</h3>
+
+                <p>
+                    Evaluates text relevance using
+                    a probabilistic ranking algorithm.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Sentence-BERT</h3>
+
+                <p>
+                    Identifies semantic similarity
+                    using pretrained sentence embeddings.
+                </p>
+
+            </div>
+
+        </div>
+
+        <p class="muted">
+            SkillMatch AI provides decision support.
+            Compatibility scores should not be used
+            as the sole basis for hiring decisions.
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            SkillMatch AI |
+            Intelligent Recruitment System
+        </p>
+
+        <p>
+            Powered by Artificial Intelligence
+            and Natural Language Processing
+        </p>
+
+    </footer>
+
+</main>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    const resumeInput = document.getElementById("resume");
+    const fileName = document.getElementById("fileName");
+
+    resumeInput.addEventListener("change", function () {
+
+        if (this.files.length > 0) {
+
+            const file = this.files[0];
+
+            if (file.size > 5 * 1024 * 1024) {
+
+                alert("File size must not exceed 5 MB.");
+
+                this.value = "";
+                fileName.textContent = "";
+
+                return;
+
+            }
+
+            fileName.textContent = "Selected: " + file.name;
+
+            fileName.style.color = "#6ee7b7";
+
+        } else {
+
+            fileName.textContent = "";
+
+        }
+
+    });
+
+
+    const description = document.getElementById(
+        "job_description"
+    );
+
+    const wordCount = document.getElementById(
+        "wordCount"
+    );
+
+    description.addEventListener("input", function () {
+
+        const text = this.value.trim();
+
+        const words = text
+            ? text.split(/\s+/).length
+            : 0;
+
+        wordCount.textContent = words + " words";
+
+    });
+
+
+    const analysisForm = document.getElementById(
+        "analysisForm"
+    );
+
+    analysisForm.addEventListener("submit", function () {
+
+        const button = document.getElementById(
+            "analyzeBtn"
+        );
+
+        button.disabled = true;
+
+        button.textContent = "Analyzing...";
+
+        button.style.opacity = "0.7";
+
+        document.getElementById(
+            "loadingMessage"
+        ).style.display = "block";
+
+    });
+
+</script>
+
+</body>
+</html>

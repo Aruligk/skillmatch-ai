@@ -1,0 +1,17 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+Flask
+Flask-SQLAlchemy
+Flask-Login
+Flask-WTF
+Werkzeug
+gunicorn
+pandas
+numpy
+scikit-learn
+rank-bm25
+sentence-transformers
+torch==2.6.0+cpu
+pypdf
+python-docx
+reportlab

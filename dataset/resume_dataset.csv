@@ -1,0 +1,16 @@
+id,job_role,skills,experience,education
+1,Python Developer,Python SQL Flask Django Git,2,BTech
+2,Data Scientist,Python Pandas NumPy Machine-Learning SQL,3,MTech
+3,Web Developer,HTML CSS JavaScript React NodeJS,2,BTech
+4,Java Developer,Java Spring-Boot SQL Git REST-API,3,BTech
+5,AI Engineer,Python TensorFlow PyTorch NLP Deep-Learning,4,MTech
+6,Data Analyst,Excel SQL Power-BI Python Tableau,2,BSc
+7,Cloud Engineer,AWS Azure Docker Kubernetes Linux,3,BTech
+8,Software Tester,Selenium Python Java Manual-Testing,2,BTech
+9,UI UX Designer,Figma Adobe-XD Prototyping Wireframing,2,BDes
+10,Cybersecurity Analyst,Networking Linux Python Ethical-Hacking,3,BTech
+11,DevOps Engineer,Docker Kubernetes Jenkins AWS Git,4,BTech
+12,Mobile Developer,Flutter Dart Kotlin Firebase,2,BTech
+13,Frontend Developer,HTML CSS JavaScript React TypeScript,2,BTech
+14,Backend Developer,Python Flask SQL REST-API Docker,3,BTech
+15,Machine Learning Engineer,Python Scikit-Learn TensorFlow Pandas NumPy,3,MTech

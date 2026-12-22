@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Register | SkillMatch AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="auth-body">
+
+<div class="auth-card">
+
+    <h1>SkillMatch <span>AI</span></h1>
+
+    <h2>Create your account</h2>
+
+    <p>Start your intelligent career journey.</p>
+
+    {% for message in get_flashed_messages() %}
+        <div class="message">{{ message }}</div>
+    {% endfor %}
+
+    <form method="POST">
+
+        <input type="hidden" name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <div class="form-grid">
+
+            <div>
+                <label>Full Name</label>
+                <input type="text" name="full_name"
+                       placeholder="Enter full name" required>
+            </div>
+
+            <div>
+                <label>Email Address</label>
+                <input type="email" name="email"
+                       placeholder="Enter email" required>
+            </div>
+
+            <div>
+                <label>Mobile Number (Optional)</label>
+                <input type="tel" name="phone"
+                       placeholder="Enter mobile number">
+            </div>
+
+            <div>
+                <label>Qualification</label>
+                <select name="qualification" required>
+                    <option value="">Select qualification</option>
+                    <option>Diploma</option>
+                    <option>B.E / B.Tech</option>
+                    <option>B.Sc</option>
+                    <option>BCA</option>
+                    <option>M.E / M.Tech</option>
+                    <option>MCA</option>
+                    <option>MBA</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Years of Experience</label>
+                <input type="number" name="experience"
+                       min="0" max="60" value="0" required>
+            </div>
+
+            <div>
+                <label>Account Type</label>
+                <select name="account_type" required>
+                    <option>Candidate</option>
+                    <option>Recruiter</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Password</label>
+                <input type="password" name="password"
+                       minlength="8" required>
+            </div>
+
+            <div>
+                <label>Confirm Password</label>
+                <input type="password"
+                       name="confirm_password" required>
+            </div>
+
+        </div>
+
+        <button type="submit">Create Account</button>
+
+    </form>
+
+    <p>
+        Already have an account?
+        <a href="/login">Sign In</a>
+    </p>
+
+</div>
+
+</body>
+</html>

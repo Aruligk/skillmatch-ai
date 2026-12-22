@@ -1,0 +1,66 @@
+{
+    "TF-IDF": {
+        "accuracy": 90.0,
+        "precision": 100.0,
+        "recall": 80.0,
+        "f1_score": 88.89,
+        "confusion_matrix": [
+            [
+                10,
+                0
+            ],
+            [
+                2,
+                8
+            ]
+        ]
+    },
+    "BM25": {
+        "accuracy": 60.0,
+        "precision": 100.0,
+        "recall": 20.0,
+        "f1_score": 33.33,
+        "confusion_matrix": [
+            [
+                10,
+                0
+            ],
+            [
+                8,
+                2
+            ]
+        ]
+    },
+    "Sentence-BERT": {
+        "accuracy": 100.0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1_score": 100.0,
+        "confusion_matrix": [
+            [
+                10,
+                0
+            ],
+            [
+                0,
+                10
+            ]
+        ]
+    },
+    "Hybrid Model": {
+        "accuracy": 100.0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1_score": 100.0,
+        "confusion_matrix": [
+            [
+                10,
+                0
+            ],
+            [
+                0,
+                10
+            ]
+        ]
+    }
+}

@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Analysis History | SkillMatch AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <h2>SkillMatch<span> AI</span></h2>
+
+    <p class="muted">RECRUITMENT INTELLIGENCE</p>
+
+    <nav>
+
+        <a href="/">Dashboard</a>
+
+        <a href="/#matcher">Resume Matcher</a>
+
+        <a href="/history" class="active">
+            Analysis History
+        </a>
+
+        <a href="/#performance">
+            Model Performance
+        </a>
+
+        <a href="/#about">About System</a>
+
+    </nav>
+
+    <div class="user-profile">
+
+        <div class="avatar">
+            {{ current_user.full_name[0] | upper }}
+        </div>
+
+        <h3>{{ current_user.full_name }}</h3>
+
+        <p>{{ current_user.account_type }}</p>
+
+        <form action="/logout" method="POST">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <button class="logout-btn">
+                Logout
+            </button>
+
+        </form>
+
+    </div>
+
+</aside>
+
+
+<main>
+
+    <header>
+
+        <span class="tag">PERSONAL WORKSPACE</span>
+
+        <h1>Analysis History</h1>
+
+        <p>
+            Track your previous resume analyses
+            and compatibility scores.
+        </p>
+
+    </header>
+
+
+    {% for message in get_flashed_messages() %}
+
+        <div class="message">
+            {{ message }}
+        </div>
+
+    {% endfor %}
+
+
+    <section class="stats">
+
+        <div class="card">
+
+            <p>Total Analyses</p>
+
+            <h2>{{ total }}</h2>
+
+            <small>Completed resume analyses</small>
+
+        </div>
+
+        <div class="card">
+
+            <p>Average Compatibility</p>
+
+            <h2>{{ average }}%</h2>
+
+            <small>Across saved analyses</small>
+
+        </div>
+
+        <div class="card">
+
+            <p>Highest Compatibility</p>
+
+            <h2>{{ highest }}%</h2>
+
+            <small>Best matching result</small>
+
+        </div>
+
+    </section>
+
+
+    <section class="card">
+
+        <h2>Previous Analyses</h2>
+
+        {% if records %}
+
+        <div class="table-container">
+
+            <table class="history-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Resume</th>
+
+                        <th>Job Position</th>
+
+                        <th>Match Score</th>
+
+                        <th>Date (UTC)</th>
+
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for record in records %}
+
+                    <tr>
+
+                        <td>{{ record.resume_name }}</td>
+
+                        <td>{{ record.job_title }}</td>
+
+                        <td>
+
+                            <span class="score-badge">
+
+                                {{ record.final_score }}%
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            {{ record.created_at.strftime(
+                                '%d %b %Y'
+                            ) }}
+
+                        </td>
+
+                        <td>
+
+                            <a class="view-btn"
+                               href="{{ url_for(
+                                   'view_analysis',
+                                   analysis_id=record.id
+                               ) }}">
+
+                                View
+
+                            </a>
+
+                            <form method="POST"
+
+                                  action="{{ url_for(
+                                      'delete_analysis',
+                                      analysis_id=record.id
+                                  ) }}"
+
+                                  style="display:inline;"
+
+                                  onsubmit="return confirm('Delete this analysis?');">
+
+                                <input type="hidden"
+                                       name="csrf_token"
+                                       value="{{ csrf_token() }}">
+
+                                <button class="delete-btn">
+
+                                    Delete
+
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+
+            <div style="font-size: 50px;">📋</div>
+
+            <h2>No analyses yet</h2>
+
+            <p>
+                Analyze your first resume to start
+                building your history.
+            </p>
+
+            <a href="/#matcher" class="button">
+
+                Start Analysis
+
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+    <footer>
+
+        SkillMatch AI | Intelligent Recruitment System
+
+    </footer>
+
+</main>
+
+</body>
+</html>
