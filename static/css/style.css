@@ -1170,3 +1170,10 @@ main,
         height: 210px;
     }
 }
+
+/* Public homepage and live discovery entry points */
+.job-callout{display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(120deg,#1e1b4b,#111827)}
+.job-callout p{margin-bottom:0}
+.job-callout .button{margin-top:0;flex-shrink:0}
+.back-home{display:inline-block;color:#a5b4fc;text-decoration:none;margin-bottom:12px}
+@media(max-width:700px){.job-callout{flex-direction:column;align-items:stretch}.job-callout .button{text-align:center}}

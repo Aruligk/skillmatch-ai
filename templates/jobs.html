@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find Jobs | SkillMatch AI</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/discovery.css') }}">
+</head>
+<body class="jobs-page">
+<div class="site-shell">
+<nav class="public-nav" aria-label="Main navigation">
+<a class="brand" href="{{ url_for('landing') }}">SkillMatch <span>AI</span></a>
+<div class="nav-cta"><a href="{{ url_for('home') }}">Dashboard</a><a href="{{ url_for('history') }}">History</a></div>
+</nav>
+<main class="landing-main">
+<header><p class="eyebrow">Career discovery</p><h1>Find jobs that match your resume</h1><p>Search current listings from JSearch and compare the skills mentioned in each listing with your resume.</p></header>
+{% for message in get_flashed_messages() %}<p class="message" role="status">{{ message }}</p>{% endfor %}
+<section class="card search-panel">
+<form method="post" enctype="multipart/form-data" id="jobSearchForm">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% if analysis_id %}
+<input type="hidden" name="analysis_id" value="{{ analysis_id }}">
+<p>Using skills from your <a href="{{ url_for('view_analysis', analysis_id=analysis_id) }}">saved resume analysis</a>. No upload required.</p>
+{% else %}
+<label for="resume">Your resume</label>
+<input class="form-input" type="file" id="resume" name="resume" accept=".pdf,.docx,.txt" required>
+<small>PDF, DOCX or TXT · Maximum 5 MB · Upload again to change filters after searching.</small>
+{% endif %}
+<div class="search-filters">
+<div><label for="role">Preferred role (optional)</label><input class="form-input" id="role" name="role" maxlength="100" value="{{ role }}" placeholder="Auto-detect from skills"></div>
+<div><label for="location">Location in India</label><input class="form-input" id="location" name="location" value="{{ location }}" maxlength="100" placeholder="Chennai, India"></div>
+<div><label for="employment">Employment type</label><select class="form-input" id="employment" name="employment">{% for value, label in [('', 'Any type'),('INTERN','Internship'),('FULLTIME','Full-time'),('PARTTIME','Part-time'),('CONTRACTOR','Contract')] %}<option value="{{ value }}" {% if employment == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+</div>
+<label class="check-label"><input type="checkbox" name="remote" value="1" {% if remote %}checked{% endif %}> Remote jobs only</label>
+<p class="muted">Only the search role and filters are sent to the job provider. Resume text and skill comparisons stay on the application server.</p>
+<button type="submit" id="searchBtn">Search live jobs</button>
+<p id="searchStatus" role="status" hidden>Retrieving job listings. This can take up to a minute.</p>
+</form>
+</section>
+{% if error %}<div class="message" role="alert">{{ error }}</div>{% endif %}
+{% if skills %}
+<section class="card"><h2>Detected resume skills</h2><div class="chip-list">{% for skill in skills %}<span class="chip">{{ skill }}</span>{% endfor %}</div></section>
+{% endif %}
+{% if searched %}
+<section aria-label="Job search results">
+<h2>{{ jobs|length }} live results</h2><p>Search: {{ query }} · Listings from the past month, ranked by detected skill coverage. Availability can change; verify details before applying.</p>
+<p class="muted">Skill match = detected listing skills present in your resume ÷ all detected listing skills. The score does not assess experience, qualifications or hiring probability.</p>
+<div class="job-grid">
+{% for job in jobs %}
+<article class="card live-job">
+<div class="job-top"><div><h3>{{ job.title }}</h3><p>{{ job.company }}</p></div><div class="match-score">{% if job.score is not none %}{{ job.score }}%<small>Skill match</small>{% else %}N/A<small>No skills detected</small>{% endif %}</div></div>
+<p>{{ job.location }}{% if job.remote %} · Remote{% endif %} · {{ job.employment }}</p>
+<p class="muted">{{ job.publisher }}{% if job.posted %} · {{ job.posted }}{% endif %}</p>
+{% if job.score is not none %}<div class="progress"><div style="width: {{ job.score }}%"></div></div>{% endif %}
+{% if job.description %}<p>{{ job.description }}</p>{% endif %}
+<h4>Matched skills</h4><div class="chip-list">{% for skill in job.matched %}<span class="chip good">{{ skill }}</span>{% else %}<span class="muted">None detected</span>{% endfor %}</div>
+<h4>Other skills mentioned</h4><div class="chip-list">{% for skill in job.missing %}<span class="chip gap">{{ skill }}</span>{% else %}<span class="muted">None detected</span>{% endfor %}</div>
+<a class="button job-apply" href="{{ job.url }}" target="_blank" rel="noopener noreferrer">View listing / Apply ↗</a>
+</article>
+{% else %}<div class="card"><h3>No jobs found</h3><p>Try a broader job title or location, or remove the employment and remote filters.</p></div>{% endfor %}
+</div>
+</section>
+{% endif %}
+<footer>SkillMatch AI · Listings supplied by JSearch / Google for Jobs.</footer>
+</main></div>
+<script>
+document.getElementById('jobSearchForm').addEventListener('submit', function () {
+ const btn = document.getElementById('searchBtn');
+ btn.disabled = true; btn.textContent = 'Searching…';
+ document.getElementById('searchStatus').hidden = false;
+});
+</script>
+</body>
+</html>

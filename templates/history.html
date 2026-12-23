@@ -24,20 +24,22 @@
     <p class="muted">RECRUITMENT INTELLIGENCE</p>
 
     <nav>
+        <a href="{{ url_for('landing') }}">Home</a>
+        <a href="{{ url_for('jobs') }}">Find Jobs</a>
 
-        <a href="/">Dashboard</a>
+        <a href="/dashboard">Dashboard</a>
 
-        <a href="/#matcher">Resume Matcher</a>
+        <a href="/dashboard#matcher">Resume Matcher</a>
 
         <a href="/history" class="active">
             Analysis History
         </a>
 
-        <a href="/#performance">
+        <a href="/dashboard#performance">
             Model Performance
         </a>
 
-        <a href="/#about">About System</a>
+        <a href="/dashboard#about">About System</a>
 
     </nav>
 
@@ -244,7 +246,7 @@
                 building your history.
             </p>
 
-            <a href="/#matcher" class="button">
+            <a href="/dashboard#matcher" class="button">
 
                 Start Analysis
 

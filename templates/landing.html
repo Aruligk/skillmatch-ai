@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillMatch AI — Find your next opportunity</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/discovery.css') }}">
+</head>
+<body class="landing-page">
+<div class="site-shell">
+  <nav class="public-nav" aria-label="Main navigation">
+    <a class="brand" href="{{ url_for('landing') }}">SkillMatch <span>AI</span></a>
+    <div class="public-links"><a href="#how">How it works</a><a href="#features">Features</a></div>
+    <div class="nav-cta">
+      {% if current_user.is_authenticated %}<a class="button" href="{{ url_for('home') }}">Dashboard</a>
+      {% else %}<a href="{{ url_for('login') }}">Sign in</a><a class="button" href="{{ url_for('register') }}">Get started</a>{% endif %}
+    </div>
+  </nav>
+  <main class="landing-main">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">AI-powered career discovery</p>
+        <h1>Your skills.<br><span>Your next opportunity.</span></h1>
+        <p class="hero-copy">Understand how your resume aligns with job requirements and discover real vacancies that match the skills you already have.</p>
+        <div class="hero-actions"><a class="button" href="{{ url_for('jobs') if current_user.is_authenticated else url_for('register') }}">Find matching jobs →</a><a class="outline-link" href="{{ url_for('home') if current_user.is_authenticated else url_for('login') }}">Analyze my resume</a></div>
+        <p class="subtle">PDF, DOCX and TXT supported · Free to create an account</p>
+      </div>
+      <div class="hero-preview" aria-label="Illustration of the workflow">
+        <p class="eyebrow">From resume to opportunities</p>
+        <div class="preview-step"><span class="step-icon">01</span><div><strong>Resume analysis</strong><p>Identify your technical and professional skills.</p></div></div>
+        <div class="step-line"></div>
+        <div class="preview-step"><span class="step-icon">02</span><div><strong>Skill matching</strong><p>Compare your strengths with job descriptions.</p></div></div>
+        <div class="step-line"></div>
+        <div class="preview-step"><span class="step-icon">03</span><div><strong>Live opportunities</strong><p>Review matching vacancies and application links.</p></div></div>
+      </div>
+    </section>
+    <section id="features" class="landing-section">
+      <h2>Tools for your career journey</h2>
+      <div class="feature-grid">
+        <article class="feature"><span aria-hidden="true">◎</span><h3>Resume compatibility</h3><p>Compare your resume against a specific job using TF-IDF, BM25 and Sentence-BERT.</p></article>
+        <article class="feature"><span aria-hidden="true">↗</span><h3>Live job discovery</h3><p>Search real vacancies using your detected skills, preferred role and location in India.</p></article>
+        <article class="feature"><span aria-hidden="true">✓</span><h3>Skill gaps and reports</h3><p>Explore missing skills, recommendations and downloadable compatibility reports.</p></article>
+      </div>
+    </section>
+    <section class="landing-section" id="how">
+      <h2>Find your fit in three steps</h2>
+      <div class="feature-grid"><article class="feature"><h3>1. Upload your resume</h3><p>Sign in and select your PDF, DOCX or TXT file.</p></article><article class="feature"><h3>2. Choose your path</h3><p>Compare with a job description or search live vacancies directly.</p></article><article class="feature"><h3>3. Explore and apply</h3><p>Review skill matches and open application links on the job publisher's site.</p></article></div>
+    </section>
+    <footer>SkillMatch AI · Career decision support, not a hiring guarantee.</footer>
+  </main>
+</div>
+</body>
+</html>

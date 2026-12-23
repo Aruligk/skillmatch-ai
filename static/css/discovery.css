@@ -1,0 +1,50 @@
+.site-shell{max-width:1200px;margin:0 auto;padding:0 28px}
+.public-nav{margin:0;padding:20px 0;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--border)}
+.public-nav a{margin:0;padding:0;color:var(--text);background:none;text-decoration:none}
+.public-nav a:hover{color:#a5b4fc;background:none}
+.public-nav .brand{font-size:25px;font-weight:750;letter-spacing:-.7px;white-space:nowrap}
+.brand span,.hero h1 span{color:#a5b4fc}
+.public-links,.nav-cta,.hero-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.public-nav .button,.hero-actions .button{padding:12px 20px;background:linear-gradient(90deg,#6366f1,#7c3aed);color:white;margin:0}
+.landing-main{margin:0;max-width:none;width:100%;padding:32px 0 0}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center;padding:60px 0}
+.eyebrow{font-size:13px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;color:#a5b4fc}
+.hero h1{font-size:clamp(39px,5.2vw,68px);letter-spacing:-2px;line-height:1.08;margin:16px 0 24px}
+.hero-copy{font-size:18px;max-width:600px}
+.hero-actions{margin-top:30px;gap:14px}
+.outline-link{border:1px solid #475569;padding:12px 18px;border-radius:9px;text-decoration:none;color:var(--text);font-weight:600}
+.subtle{font-size:13px}
+.hero-preview{background:linear-gradient(140deg,#191b39,#111827);border:1px solid #394168;border-radius:24px;padding:26px;box-shadow:0 20px 60px #0004}
+.preview-step{display:flex;gap:15px;background:#0e1627;border:1px solid #303c51;border-radius:13px;padding:16px;align-items:center}
+.preview-step p{font-size:13px;margin:5px 0 0}
+.step-icon{display:grid;place-items:center;flex:0 0 44px;height:44px;background:#292852;color:#c7d2fe;border-radius:12px;font-weight:700}
+.step-line{height:18px;border-left:1px solid #818cf8;margin-left:38px}
+.landing-section{margin:20px 0 48px}
+.landing-section h2{font-size:clamp(24px,3vw,33px);margin-bottom:20px}
+.feature-grid,.job-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.feature{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:23px}
+.feature>span{font-size:28px;color:#a5b4fc}
+.feature h3{margin:12px 0 8px;font-size:19px}
+.feature p{margin:0}
+.job-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.search-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.search-panel input,.search-panel select{width:100%;min-height:45px;font:inherit;color:var(--text);background:#0b1220;border:1px solid #475569;border-radius:8px;padding:10px}
+.search-panel input[type=checkbox]{width:18px;min-height:18px;accent-color:#818cf8}
+.check-label{display:flex;gap:10px;align-items:center}
+.jobs-page a:not(.button){color:#c7d2fe}
+.job-top{display:flex;align-items:start;justify-content:space-between;gap:16px}
+.job-top h3{margin:0;overflow-wrap:anywhere}
+.job-top p{margin:4px 0 0}
+.match-score{flex:0 0 105px;text-align:right;font-size:25px;color:#6ee7b7;font-weight:700}
+.match-score small{display:block;font-size:11px;font-weight:400}
+.live-job{display:flex;flex-direction:column;margin:0;overflow-wrap:anywhere}
+.live-job h4{margin:12px 0 7px}
+.live-job .progress{margin:8px 0}
+.chip-list{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border-radius:7px;background:#25264c;color:#c7d2fe;padding:6px 10px;font-size:13px}
+.chip.good{background:#064e3b;color:#a7f3d0}
+.chip.gap{background:#462a28;color:#fecaca}
+.job-apply{margin-top:20px;align-self:start}
+.jobs-page footer,.landing-page footer{margin-top:26px;border-top:1px solid var(--border)}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:28px;padding:32px 0}.public-links{display:none}.search-filters{grid-template-columns:1fr}.hero-preview{max-width:600px;width:100%}.feature-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.site-shell{padding:0 16px}.public-nav{gap:10px;flex-wrap:wrap}.public-nav .brand{font-size:21px}.nav-cta{gap:12px;font-size:14px}.nav-cta .button{padding:10px 12px;font-size:13px}.landing-main{padding-top:18px}.hero h1{font-size:42px;letter-spacing:-1.6px}.hero-copy{font-size:16px}.hero-actions{align-items:stretch;flex-direction:column}.hero-actions a{text-align:center}.feature-grid,.job-grid{grid-template-columns:1fr}.hero-preview{padding:18px}.search-panel button{width:100%}.match-score{flex-basis:85px;font-size:22px}}

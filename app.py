@@ -38,6 +38,8 @@ from reportlab.platypus import (
 
 from resume_parser import extract_text
 from matcher import analyze_resume
+from skill_extractor import get_all_skills
+from job_search import EMPLOYMENT_TYPES, JobSearchError, infer_role, search_jobs
 
 
 # APPLICATION CONFIGURATION
@@ -188,6 +190,11 @@ def get_statistics(records):
 # HOME DASHBOARD
 
 @app.route("/")
+def landing():
+    return render_template("landing.html")
+
+
+@app.route("/dashboard")
 @login_required
 def home():
 
@@ -450,6 +457,64 @@ def analyze():
         flash("Unable to analyze resume. Please try again.")
 
         return redirect(url_for("home"))
+
+
+# LIVE JOB DISCOVERY
+@app.route("/jobs", methods=["GET", "POST"])
+@login_required
+def jobs():
+    skills = []
+    results = []
+    searched = False
+    error = ""
+    query = ""
+    role = ""
+    location = "India"
+    employment = ""
+    remote = False
+    analysis_id = request.values.get("analysis_id", type=int)
+    if analysis_id:
+        record = Analysis.query.filter_by(id=analysis_id, user_id=current_user.id).first_or_404()
+        skills = sorted(set(json.loads(record.matched_skills)) | set(json.loads(record.additional_skills)))
+        role = infer_role(skills)
+
+    if request.method == "POST":
+        role = request.form.get("role", "").strip()[:100]
+        location = request.form.get("location", "").strip()[:100] or "India"
+        employment = request.form.get("employment", "")
+        remote = request.form.get("remote") == "1"
+        try:
+            if employment not in EMPLOYMENT_TYPES:
+                raise JobSearchError("Choose a valid employment type.")
+            if not analysis_id:
+                resume = request.files.get("resume")
+                if not resume or not resume.filename:
+                    raise JobSearchError("Please upload your resume.")
+                extension = Path(resume.filename).suffix.lower()
+                if extension not in (".pdf", ".docx", ".txt"):
+                    raise JobSearchError("Upload a PDF, DOCX or TXT resume.")
+                with tempfile.TemporaryDirectory() as folder:
+                    path = Path(folder) / ("resume" + extension)
+                    resume.save(path)
+                    if path.stat().st_size > 5 * 1024 * 1024:
+                        raise JobSearchError("Resume must not exceed 5 MB.")
+                    try:
+                        resume_text = extract_text(path)
+                    except Exception:
+                        raise JobSearchError("Unable to read this resume. Try a text-based PDF, DOCX or TXT file.") from None
+                    if not resume_text.strip():
+                        raise JobSearchError("No readable text found in this resume.")
+                    skills = get_all_skills(resume_text)
+            if not skills:
+                raise JobSearchError("No supported skills were detected. Update your resume with explicit skill names.")
+            role = role or infer_role(skills)
+            query, results = search_jobs(skills, role, location, employment, remote)
+            searched = True
+        except JobSearchError as exc:
+            error = str(exc)
+    return render_template("jobs.html", skills=skills, jobs=results, searched=searched,
+                           error=error, query=query, role=role, location=location,
+                           employment=employment, remote=remote, analysis_id=analysis_id)
 
 
 # ANALYSIS HISTORY

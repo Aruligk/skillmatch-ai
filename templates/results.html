@@ -26,16 +26,18 @@
     <p class="muted">RECRUITMENT INTELLIGENCE</p>
 
     <nav>
+        <a href="{{ url_for('landing') }}">Home</a>
+        <a href="{{ url_for('jobs') }}">Find Jobs</a>
 
-        <a href="/">Dashboard</a>
+        <a href="/dashboard">Dashboard</a>
 
-        <a href="/#matcher">New Analysis</a>
+        <a href="/dashboard#matcher">New Analysis</a>
 
         <a href="/history">Analysis History</a>
 
         <a href="#" class="active">Analysis Results</a>
 
-        <a href="/#performance">Model Performance</a>
+        <a href="/dashboard#performance">Model Performance</a>
 
     </nav>
 
@@ -359,7 +361,7 @@
 
             </a>
 
-            <a class="secondary-btn" href="/#matcher">
+            <a class="secondary-btn" href="/dashboard#matcher">
 
                 Analyze Another Resume
 
@@ -369,6 +371,11 @@
 
     </section>
 
+
+    <section class="card job-callout">
+        <div><h2>Put your skills to work</h2><p>Search current vacancies using the skills detected in this resume. No re-upload needed.</p></div>
+        <a href="{{ url_for('jobs', analysis_id=analysis_id) }}" class="button">Find matching jobs</a>
+    </section>
 
     <footer>
 

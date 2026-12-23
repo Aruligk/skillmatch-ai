@@ -23,7 +23,9 @@
     <p class="muted">RECRUITMENT INTELLIGENCE</p>
 
    <nav>
-    <a href="/" class="active">Dashboard</a>
+        <a href="{{ url_for('landing') }}">Home</a>
+        <a href="{{ url_for('jobs') }}">Find Jobs</a>
+    <a href="/dashboard" class="active">Dashboard</a>
     <a href="#matcher">Resume Matcher</a>
     <a href="/history">Analysis History</a>
     <a href="#performance">Model Performance</a>
@@ -150,6 +152,11 @@
     </section>
 
 
+    <section class="card job-callout">
+        <div><h2>Find jobs that fit your skills</h2><p>Upload your resume to discover current job listings and compare your skills.</p></div>
+        <a href="{{ url_for('jobs') }}" class="button">Discover live jobs</a>
+    </section>
+
     <!-- RESUME MATCHER -->
 
     <section class="card" id="matcher">
@@ -161,14 +168,6 @@
             to generate an intelligent compatibility report.
         </p>
 
-        <form action="{{ url_for('analyze') }}"
-              method="POST"
-              enctype="multipart/form-data"
-              id="analysisForm">
-
-            <!-- CSRF SECURITY -->
-
-           
 <form action="{{ url_for('analyze') }}"
       method="POST"
       enctype="multipart/form-data"
